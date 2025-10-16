@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Build outputs
+infra/dist/
+infra/cdk.out/
+mobile/dist/
+coverage/
+
+# AWS CDK
+infra/.cdk.staging/
+
+# Expo
+mobile/.expo/
+mobile/.expo-shared/
+
+# Env
+.env
+infra/.env
+mobile/.env
+
+# IDE
+.vscode/
+.idea/
+

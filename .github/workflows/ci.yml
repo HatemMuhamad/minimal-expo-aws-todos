@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: infra/package.json
+      - name: Install
+        working-directory: infra
+        run: npm i
+      - name: Test
+        working-directory: infra
+        run: npm test --silent
+      - name: CDK Synth
+        working-directory: infra
+        run: npx cdk synth
+
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package.json
+      - name: Install
+        working-directory: mobile
+        run: npm i
+      - name: Test
+        working-directory: mobile
+        run: npm test --silent
